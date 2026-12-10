@@ -1,13 +1,15 @@
 from flask import Flask, jsonify, request, render_template, redirect, url_for, session
 import sqlite3
 import os
+import secrets
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "database", "database.db")
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-secret-change-me")
+os.makedirs(os.path.dirname(DATABASE), exist_ok=True)
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
 PUBLIC_ENDPOINTS = {
     "static",
     "login_page",
